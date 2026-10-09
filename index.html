@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northquay Cargo</title>
+  <meta name="description" content="Sample website for AWS deployment practice: a fictional container shipping company with a sign-in page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Northquay Cargo</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#sailings">Sailings</a>
+        <a href="#deployment">Deployment check</a>
+        <a class="btn" id="nav-account" href="login.html">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Cargo that arrives when we said it would to Madhu K.</h1>
+          <p>Northquay moves containers between Chennai, Colombo, Jebel Ali and Rotterdam on fixed weekly sailings. Sign in to see where your boxes are right now.</p>
+          <div class="actions">
+            <a class="btn" href="login.html">Sign in to track cargo</a>
+            <a class="btn btn-quiet" href="#sailings">See this week's sailings</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="yard" aria-label="Containers loading this week, by destination">
+            <div class="yard-row">
+              <div class="box box-signal"><strong>Colombo</strong>Sails Friday</div>
+            </div>
+            <div class="yard-row">
+              <div class="box box-rust"><strong>Jebel Ali</strong>Sails Thursday</div>
+              <div class="box box-sea"><strong>Singapore</strong>Sails Thursday</div>
+            </div>
+            <div class="yard-row">
+              <div class="box box-ink"><strong>Rotterdam</strong>Sails Tuesday</div>
+              <div class="box box-sea"><strong>Rotterdam</strong>Sails Tuesday</div>
+              <div class="box box-rust"><strong>Mombasa</strong>Sails Monday</div>
+            </div>
+          </div>
+          <div class="quay" aria-hidden="true"></div>
+          <p class="yard-note">On the quay at Chennai this week. Boxes on the bottom row load first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-white" id="services">
+      <div class="wrap">
+        <h2>What we move</h2>
+        <ul class="services">
+          <li>
+            <h3>Full containers</h3>
+            <p>20 and 40 foot dry boxes, door to port or port to port. You book a slot on a named sailing and we hold it.</p>
+          </li>
+          <li>
+            <h3>Chilled and frozen</h3>
+            <p>Reefer containers kept between minus 25 and plus 25 degrees, with the temperature log sent to you on arrival.</p>
+          </li>
+          <li>
+            <h3>Shared boxes</h3>
+            <p>Less than a container load? We group your pallets with others heading the same way and you pay for the space you use.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="sailings">
+      <div class="wrap">
+        <h2>Sailings from Chennai this week</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Vessel</th><th scope="col">Destination</th><th scope="col">Sails</th><th scope="col">Days at sea</th><th scope="col">Space</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>NQ Kaveri</td><td>Mombasa</td><td>Mon 12 Oct</td><td>9</td><td><span class="status status-sea">Open</span></td></tr>
+              <tr><td>NQ Palar</td><td>Rotterdam</td><td>Tue 13 Oct</td><td>24</td><td><span class="status status-signal">Nearly full</span></td></tr>
+              <tr><td>NQ Vaigai</td><td>Jebel Ali</td><td>Thu 15 Oct</td><td>6</td><td><span class="status status-sea">Open</span></td></tr>
+              <tr><td>NQ Pennar</td><td>Singapore</td><td>Thu 15 Oct</td><td>5</td><td><span class="status status-rust">Full</span></td></tr>
+              <tr><td>NQ Noyyal</td><td>Colombo</td><td>Fri 16 Oct</td><td>2</td><td><span class="status status-sea">Open</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-white" id="deployment">
+      <div class="wrap deploy">
+        <div>
+          <h2>Deployment check</h2>
+          <p>This panel tells you which server answered your request. Run two copies behind a load balancer, refresh the page, and the server name changes.</p>
+          <p>It reads a small file the Docker image writes at start-up. Opened straight from your Desktop, there is no server to report.</p>
+        </div>
+        <dl class="readout">
+          <div><dt>Served by</dt><dd id="srv-host">Checking</dd></div>
+          <div><dt>Server started</dt><dd id="srv-started">Checking</dd></div>
+          <div><dt>Page address</dt><dd id="srv-url">Checking</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>Northquay Cargo is a made-up company. This is a sample site for deployment practice.</p>
+        <p>Health check page: <a href="health.html">health.html</a></p>
+      </div>
+      <div>
+        <p>Berth 7, Harbour Road, Chennai</p>
+        <p>bookings@northquay.example</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

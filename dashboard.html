@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My cargo - Northquay Cargo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-requires-signin="true">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Northquay Cargo</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <button class="btn" type="button" id="sign-out">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="dash-head">
+      <div class="wrap">
+        <div>
+          <h1>My cargo</h1>
+          <p>Signed in as <strong id="who">admin@northquay.example</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dash-body">
+      <div class="wrap">
+        <div class="counts">
+          <div class="count box-sea"><b>3</b>at sea</div>
+          <div class="count box-ink"><b>1</b>waiting at port</div>
+          <div class="count box-rust"><b>1</b>held at customs</div>
+        </div>
+
+        <h2>Containers</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Container</th><th scope="col">Route</th><th scope="col">Vessel</th><th scope="col">Status</th><th scope="col">Expected</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>NQCU 204417 3</td><td>Chennai to Rotterdam</td><td>NQ Palar</td><td><span class="status status-sea">At sea</span></td><td>Fri 6 Nov</td></tr>
+              <tr><td>NQCU 204418 9</td><td>Chennai to Rotterdam</td><td>NQ Palar</td><td><span class="status status-sea">At sea</span></td><td>Fri 6 Nov</td></tr>
+              <tr><td>NQRU 118052 1</td><td>Colombo to Jebel Ali</td><td>NQ Vaigai</td><td><span class="status status-sea">At sea</span></td><td>Wed 14 Oct</td></tr>
+              <tr><td>NQCU 199630 4</td><td>Chennai to Mombasa</td><td>NQ Kaveri</td><td><span class="status status-signal">Waiting at port</span></td><td>Wed 21 Oct</td></tr>
+              <tr><td>NQCU 187201 6</td><td>Singapore to Chennai</td><td>NQ Pennar</td><td><span class="status status-rust">Held at customs</span></td><td>Papers needed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Deployment check</h2>
+        <dl class="readout" style="max-width:520px">
+          <div><dt>Served by</dt><dd id="srv-host">Checking</dd></div>
+          <div><dt>Server started</dt><dd id="srv-started">Checking</dd></div>
+          <div><dt>Page address</dt><dd id="srv-url">Checking</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Northquay Cargo is a made-up company. This is a sample site for deployment practice.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
