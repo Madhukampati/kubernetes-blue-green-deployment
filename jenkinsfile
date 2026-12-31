@@ -1,0 +1,57 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'bluegreen'
+        CONTAINER_NAME = 'sample-webpage-container'
+    }
+
+    stages {
+
+        stage('Branch Information') {
+            steps {
+                echo "Current Branch: ${env.BRANCH_NAME}"
+                sh 'git log -1 --oneline'
+            }
+        }
+
+        stage('Verify Source Code') {
+            steps {
+                sh 'ls -la'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
+                '''
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        echo "$DOCKER_TOKEN" | docker login \
+                            --username "$DOCKER_USER" \
+                            --password-stdin
+
+                        docker tag ${IMAGE_NAME}:${BUILD_NUMBER} \
+                            "$DOCKER_USER/${IMAGE_NAME}:${BUILD_NUMBER}"
+
+                        docker push "$DOCKER_USER/${IMAGE_NAME}:${BUILD_NUMBER}"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
